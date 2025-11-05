@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏆 Leaderboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #ffe4f0, #ffeaf7);
+      color: #5e004d;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-top: 40px;
+      color: #d1008f;
+      text-shadow: 1px 1px 2px white;
+    }
+
+    .leaderboard-container {
+      background: #fff0fa;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(219, 112, 147, 0.2);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      margin: 20px auto;
+    }
+
+    .score-item {
+      background: #ffe6f3;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 6px rgba(240, 128, 128, 0.1);
+      list-style: none;
+    }
+
+    .no-scores {
+      font-style: italic;
+      color: #888;
+      margin-top: 20px;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #e055a6;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🏆 Top 5 Scores</h1>
+  <div class="leaderboard-container" id="scoreBoard">
+    <ul id="leaderboardList"></ul>
+    <p class="no-scores" id="noScoresText">No scores yet! Play to get featured 💅</p>
+  </div>
+
+  <a href="index.html">
+    <button class="back-btn">🔙 Back to Game</button>
+  </a>
+
+  <script>
+    const leaderboard = document.getElementById("leaderboardList");
+    const noScoresText = document.getElementById("noScoresText");
+    const scores = JSON.parse(localStorage.getItem("glamHangmanScores")) || [];
+
+    if (scores.length === 0) {
+      noScoresText.style.display = "block";
+    } else {
+      noScoresText.style.display = "none";
+      scores.slice(0, 5).forEach(score => {
+        const li = document.createElement("li");
+        li.className = "score-item";
+        li.textContent = `${score.name} guessed "${score.word}" on ${score.time}`;
+        leaderboard.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>

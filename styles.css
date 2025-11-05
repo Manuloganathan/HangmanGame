@@ -1,0 +1,280 @@
+/* styles.css */
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: url('https://www.hdwallpapers.in/download/dark_horror_fantasy_art_background_hd_dark-HD.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  text-align: center;
+}
+
+.glam-header {
+  padding: 25px;
+}
+
+.glam-header h1 {
+  font-size: 3em;
+  color: #e4c79f;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #e4c79f;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+.game-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* Hangman Canvas */
+.hangman-container {
+  flex: 1;
+}
+
+.hangman-figure {
+  position: relative;
+  width: 220px;
+  height: 300px;
+  margin: auto;
+}
+
+/* Gallows / Stand */
+.base {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 200px;
+  height: 15px;
+  background: #e4c79f;
+}
+
+.pillar {
+  position: absolute;
+  bottom: 15px;
+  left: 50px;
+  width: 10px;
+  height: 250px;
+  background: #e4c79f;
+}
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 50px;
+  width: 120px;
+  height: 10px;
+  background: #e4c79f;
+}
+
+.rope {
+  position: absolute;
+  top: 10px;
+  left: 160px;
+  width: 2px;
+  height: 60px;
+  background: #e4c79f;
+}
+
+/* Hangman Parts */
+.head,
+.body,
+.left-arm,
+.right-arm,
+.left-leg,
+.right-leg {
+  position: absolute;
+  background: #b4b4b4;
+  display: none;
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+.head {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  top: 70px;
+  left: 140px;
+}
+
+.body {
+  width: 10px;
+  height: 70px;
+  top: 110px;
+  left: 158px;
+}
+
+.left-arm {
+  width: 35px;
+  height: 10px;
+  top: 125px;
+  left: 125px;
+  transform: rotate(-30deg);
+}
+
+.right-arm {
+  width: 35px;
+  height: 10px;
+  top: 125px;
+  left: 160px;
+  transform: rotate(30deg);
+}
+
+.left-leg {
+  width: 35px;
+  height: 10px;
+  top: 180px;
+  left: 128px;
+  transform: rotate(-40deg);
+}
+
+.right-leg {
+  width: 35px;
+  height: 10px;
+  top: 180px;
+  left: 160px;
+  transform: rotate(40deg);
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Word Display */
+.word-display {
+  font-size: 2.5em;
+  letter-spacing: 12px;
+  margin: 20px 0;
+  color: #e4c79f;
+}
+
+/* Keyboard */
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.keyboard button {
+  padding: 12px 18px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 15px;
+  background-color: white;
+  color: black;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 1px solid black;
+}
+
+.keyboard button:hover {
+  background-color: #c8a67d;
+}
+
+.keyboard button:disabled {
+  background-color: #e5e5e5;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* Reset Button */
+#resetButton {
+  margin-top: 20px;
+  padding: 12px 24px;
+  font-size: 1.2em;
+  background: #e4c79f;
+  border: none;
+  color: #0d1b2a;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#resetButton:hover {
+  background: #c8a67d;
+}
+
+#hintDisplay {
+  font-size: 1.2em;
+  color: #e4c79f;
+}
+
+/* Footer */
+.glam-footer {
+  margin-top: 30px;
+  padding: 12px;
+  background-color: rgba(0, 0, 0, 0.6);
+  font-size: 1em;
+  color: #e4c79f;
+}
+
+#attempts {
+  font-size: 1.5rem;
+  color: #e4c79f;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+#leaderboardBtn {
+  background-color: #e4c79f;
+  color: white;
+  font-size: 16px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  transition: 0.3s;
+}
+
+#leaderboardBtn:hover {
+  background-color: #c8a67d;
+}
+
+.attempts-counter {
+  font-size: 1.4rem;
+  color: #fff;
+  margin-top: 1.5rem;
+  text-align: center;
+  background: #e4c79f;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+}
+
+.leaderboard-btn {
+  margin-top: 1.5rem;
+  background-color: #e4c79f;
+  color: #0d1b2a;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.leaderboard-btn:hover {
+  background-color: #c8a67d;
+}
